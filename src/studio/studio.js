@@ -1,7 +1,7 @@
 const source=document.currentScript;
 const settings=source?.dataset||{};
 const choices={
- preset:['orbit','liquid','bento','luxury'],
+ preset:[...modes.map(m=>m.key),'orbit','liquid','bento','luxury'],
  object:['auto','knot','wave','ring','bloom'],
  navbar:['auto','dock','glass','rail','minimal','island'],
  hero:['auto','split','reverse','poster','terminal','gallery'],
@@ -12,7 +12,7 @@ const choices={
  intensity:['low','medium','high'],
  quality:['auto','lite','balanced','ultra']
 };
-const defaults={navbar:'auto',hero:'auto',cards:'auto',buttons:'auto',footer:'auto',preset:profile.preset,object:'auto',background:'auto',accent:'auto',intensity:'medium',quality:'auto'};
+const defaults={navbar:'auto',hero:'auto',cards:'auto',buttons:'auto',footer:'auto',preset:modes[0].key,object:'auto',background:'auto',accent:'auto',intensity:'medium',quality:'auto'};
 const palette={orbit:'#79f5df',liquid:'#ffc9eb',bento:'#c1fb62',luxury:'#eac480'};
 function valid(key,v){return key==='accent'?v==='auto'||typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v):Object.hasOwn(choices,key)&&choices[key].includes(v);}
 function configure(data){
@@ -21,8 +21,9 @@ function configure(data){
  return state;
 }
 const config=configure(settings);
-function accent(){return config.accent==='auto'?palette[config.preset]:config.accent;}
-function shape(){return config.object==='auto'?({orbit:'knot',liquid:'wave',bento:'bloom',luxury:'ring'})[config.preset]:config.object;}
+function mode(){return modes.find(m=>m.key===config.preset);}
+function accent(){return config.accent==='auto'?(mode()?.highlight||palette[config.preset]):config.accent;}
+function shape(){return config.object==='auto'?mode()?.feature||({orbit:'knot',liquid:'wave',bento:'bloom',luxury:'ring'})[config.preset]:config.object;}
 function quality(){
  if(config.quality!=='auto')return config.quality;
  return navigator.connection?.saveData||navigator.hardwareConcurrency<=2?'lite':innerWidth<900||navigator.hardwareConcurrency<=6?'balanced':'ultra';
@@ -47,7 +48,7 @@ function studio(api){
  select{width:59%;text-transform:capitalize;color:white}
  input{padding:2px;width:72px;height:32px}
  #grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
- #grid button{text-transform:capitalize;text-align:left;font-weight:600}
+ #grid button{font-size:12px;overflow-wrap:anywhere;text-align:left;font-weight:600}
  i{display:block;height:44px;margin-bottom:6px;border-radius:6px;background:repeating-radial-gradient(ellipse at 70% 80%,#a78aff,#241c55 6px,#75eaff 8px)}
  [data-look=liquid] i{background:radial-gradient(circle at 70% 30%,#ffd1ff,transparent 32%),linear-gradient(25deg,#2937ab,#b556df,#58dbe1)}
  [data-look=bento] i{background:linear-gradient(90deg,#beee62 34%,transparent 34% 38%,#747e98 38% 64%,transparent 64% 68%,#92b3fb 68%)}
@@ -66,9 +67,13 @@ function studio(api){
  <footer><button id="before">Original</button><button id="after">Polished</button></footer>
  <button id="copy">Copy installation tag</button><output id="info" aria-live="polite"></output></section>`;
  ui.append(styles);
- for(const key of choices.preset){
+ for(const {key,title,bg,fg,highlight,layout} of modes){
    const b=document.createElement('button');b.dataset.look=key;
-   b.append(document.createElement('i'),key);b.onclick=()=>api.configure({...defaults,preset:key,quality:config.quality});el('grid').append(b);
+   const thumb=document.createElement('i');
+   const art={play:'✳',cinema:'◒',record:'◉',desktop:'❐',poster:'Aa',print:'▥',split:'◫',mirror:'∿',terminal:'>_',story:'01',news:'¶'};
+   thumb.textContent=art[layout]||'▦';
+   thumb.style.cssText='display:grid;place-items:center;font:700 27px Georgia;color:'+fg+';background:linear-gradient(125deg,'+bg+' 62%,'+highlight+' 63%)';
+   b.append(thumb,title);b.onclick=()=>api.configure({...defaults,preset:key,quality:config.quality});el('grid').append(b);
  }
  for(const key of ['navbar','hero','cards','buttons','footer','background','object','quality','intensity']){
    const label=document.createElement('label'),select=document.createElement('select');
@@ -96,7 +101,7 @@ function studio(api){
    el('accent').value=accent();
    el('undo').disabled=!api.canUndo;el('redo').disabled=!api.canRedo;
    el('after').setAttribute('aria-pressed',api.active);el('before').setAttribute('aria-pressed',!api.active);
-   el('info').textContent=api.type+' · '+(api.active?api.level+' · '+shape():'original');
+   el('info').textContent=api.type+' · '+(api.active?api.level+' · '+(mode()?.title||shape()):'original');
  }
  function open(show){el('launch').hidden=show;el('panel').hidden=!show;sync();el(show?'close':'launch').focus({preventScroll:true});}
  el('launch').onclick=()=>open(true);el('close').onclick=()=>open(false);

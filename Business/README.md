@@ -1,6 +1,6 @@
-# Business · v5 alpha
+# Business · v6 preview
 
-Default design is luxury. Recognized markup includes .service-card, .testimonial or [data-polish-service]. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
+Default design is Corporate Elite. Recognized markup includes .service-card, .testimonial or [data-polish-service]. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
 
 Copy only `business.js` beside index.html. Add this before the closing body tag.
 
@@ -12,7 +12,16 @@ Keep your HTML and CSS. Load only one Polish script. Try on a local copy first. 
 
 ## Customize
 
-Choose Orbit, Liquid, Bento or Luxury, then change individual components. A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
+Choose a preset and customize components. Legacy v5 tags still work.
+
+- Corporate Elite — data-preset="corporate-elite" (index)
+- Architectural — data-preset="architectural" (gallery)
+- Executive — data-preset="executive" (steps)
+- Modern Agency — data-preset="modern-agency" (physics)
+- Industrial — data-preset="industrial" (index)
+- Luxury Brand — data-preset="luxury-brand" (vinyl)
+
+A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
 
 - data-navbar supports dock, glass, rail, minimal and island. Small screens use a compact menu.
 - data-hero supports split, reverse, poster, terminal and gallery. Dashboard applies this to statistics.

@@ -38,7 +38,7 @@ function boot(){
     const life=current={on,clean,add,attr,stopped:!enabled||reduced.matches};
     clean.push(()=>controller.abort());
     attr(body,'data-polish-v3',type);
-    attr(body,'data-look',config.preset);
+    attr(body,'data-look',mode()?'orbit':config.preset);
     attr(body,'data-backdrop',config.background);
     attr(body,'data-power',config.intensity);
     for(const name of ['navbar','hero','cards','buttons','footer'])attr(body,'data-p5-'+name,config[name]);
@@ -67,6 +67,7 @@ function boot(){
     motion();
     try {
       render(analysis,life);
+      if(mode()) experience(analysis,life,mode());
       effects(body,life);
     } catch(e){unmount();console.warn('Polish UI did not mount',e);}
   }
@@ -81,7 +82,7 @@ function boot(){
   }
   function travel(a,b){if(a.length){b.push({...config});apply(a.pop());}}
   const api=window.PolishUI={
-    version:'5.0.0-alpha',type,
+    version:'6.0.0-preview',type,
     get active(){return !!current;},
     get level(){return current?.level;},
     get canUndo(){return !!past.length;},get canRedo(){return !!future.length;},
@@ -98,7 +99,7 @@ function boot(){
     reset:()=>api.configure(defaults),
     setPreset:preset=>api.configure({preset}),
     getTag(){
-      const tag=document.createElement('script');tag.setAttribute('src',source?.getAttribute('src')||'polish.js');
+      const tag=document.createElement('script');tag.setAttribute('src',source?.getAttribute('src')||category+'.js');
       Object.assign(tag.dataset,config,{type,panel:'off',motion:enabled?'on':'off'});
       return tag.outerHTML;
     },

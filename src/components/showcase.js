@@ -54,5 +54,5 @@ function showcase(hero,life,type) {
     const heading=s.querySelector(':scope > h2');
     if(heading)attr(heading,'data-p3-index',s.dataset.p3Section);
   });
-  if(hero && !['poster','terminal'].includes(config.hero))scene(hero,life);
+  if(!mode() && hero && !['poster','terminal'].includes(config.hero))scene(hero,life);
 }

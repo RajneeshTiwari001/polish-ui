@@ -1,6 +1,6 @@
-# Landing · v5 alpha
+# Landing · v6 preview
 
-Default design is liquid. Recognized markup includes .hero with an h1, .features-grid and .pricing-grid. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
+Default design is Cinematic Reveal. Recognized markup includes .hero with an h1, .features-grid and .pricing-grid. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
 
 Copy only `landing.js` beside index.html. Add this before the closing body tag.
 
@@ -12,7 +12,16 @@ Keep your HTML and CSS. Load only one Polish script. Try on a local copy first. 
 
 ## Customize
 
-Choose Orbit, Liquid, Bento or Luxury, then change individual components. A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
+Choose a preset and customize components. Legacy v5 tags still work.
+
+- Cinematic Reveal — data-preset="cinematic-reveal" (space)
+- Liquid Motion — data-preset="liquid-motion" (wave)
+- Interactive Product — data-preset="interactive-product" (bloom)
+- Scroll Story — data-preset="scroll-story" (steps)
+- Futuristic Launch — data-preset="futuristic-launch" (knot)
+- Premium Minimal — data-preset="premium-minimal" (index)
+
+A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
 
 - data-navbar supports dock, glass, rail, minimal and island. Small screens use a compact menu.
 - data-hero supports split, reverse, poster, terminal and gallery. Dashboard applies this to statistics.

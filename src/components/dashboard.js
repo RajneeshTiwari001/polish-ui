@@ -15,7 +15,7 @@ function dashboard(root,life){
   const stats=root.querySelector('.summary-cards,.stats,[data-polish-stats]');
   if(stats){
     const deck=life.add(stats,'div','deck',true);
-    scene(deck,life);
+    if(!mode())scene(deck,life);
     deck.append(document.querySelector('button[data-p3=pause]'));
     const total=root.querySelector('#total-tasks'),done=root.querySelector('#completed-tasks');
     if(total && done){

@@ -1,6 +1,6 @@
-# Blog · v5 alpha
+# Blog · v6 preview
 
-Default design is luxury. Recognized markup includes main article, .post-content or [data-polish-article]. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
+Default design is Digital Newspaper. Recognized markup includes main article, .post-content or [data-polish-article]. Use .hero with an h1 for a 3D hero, or .summary-cards on a dashboard. Open Studio to change components and copy the final tag with controls hidden.
 
 Copy only `blog.js` beside index.html. Add this before the closing body tag.
 
@@ -12,7 +12,16 @@ Keep your HTML and CSS. Load only one Polish script. Try on a local copy first. 
 
 ## Customize
 
-Choose Orbit, Liquid, Bento or Luxury, then change individual components. A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
+Choose a preset and customize components. Legacy v5 tags still work.
+
+- Digital Newspaper — data-preset="digital-newspaper" (index)
+- Magazine — data-preset="magazine" (gallery)
+- Minimal Reader — data-preset="minimal-reader" (reader)
+- Developer Journal — data-preset="developer-journal" (filters)
+- Interactive Stories — data-preset="interactive-stories" (steps)
+- Vintage Editorial — data-preset="vintage-editorial" (vinyl)
+
+A preset resets per-component choices. Missing components may be unavailable. Studio history is session-only. Copy the generated tag to keep the design.
 
 - data-navbar supports dock, glass, rail, minimal and island. Small screens use a compact menu.
 - data-hero supports split, reverse, poster, terminal and gallery. Dashboard applies this to statistics.

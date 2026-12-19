@@ -1,0 +1,2 @@
+ROOT .pricing-card:focus-within{outline:2px solid var(--p3-mint);outline-offset:4px}
+ROOT .features-grid p{font-size:1rem}

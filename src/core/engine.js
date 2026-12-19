@@ -1,4 +1,4 @@
-const supported=['portfolio','landing','dashboard'];
+
 function analyze(body){
   const one=sel=>body.querySelector(sel);
   const hero=one('[data-polish-hero],.hero,#hero,main > section:first-child:has(h1)');
@@ -15,8 +15,8 @@ function boot(){
   if(!body || body.matches('[data-polish="off"],[data-polish="false"]'))return;
   const analysis=analyze(body);
   const type=category;
-  if(!supported.includes(type))return;
-  if(type==='dashboard'?!analysis.dashboard:!analysis.hero?.querySelector('h1'))return;
+  if(analysis.hero && !analysis.hero.querySelector('h1'))analysis.hero=null;
+  if(type==='dashboard'?!analysis.dashboard:!analysis.hero && !(profile.selector && body.querySelector(profile.selector)))return;
   let panel,current=null,enabled=settings.motion!=='off';
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   function mount(){
@@ -41,6 +41,7 @@ function boot(){
     attr(body,'data-look',config.preset);
     attr(body,'data-backdrop',config.background);
     attr(body,'data-power',config.intensity);
+    for(const name of ['navbar','hero','cards','buttons','footer'])attr(body,'data-p5-'+name,config[name]);
     life.level=quality();
     life.notify=()=>panel?.sync();
     const style=add(document.head,'style','sheet');
@@ -109,7 +110,7 @@ function boot(){
   if(settings.panel!=='off')panel=studio(api);
 }
 function effects(body,life){
-  const cards='.project-card,.skill-card,.feature-card,.pricing-card,.summary-cards .card,[data-polish-card]';
+  const cards='.service-card,.testimonial,.post-card,.product-card,[data-polish-product],[data-polish-service],.project-card,.skill-card,.feature-card,.pricing-card,.summary-cards .card,[data-polish-card]';
   const originals=new Map();
   function reset(el){
     const list=originals.get(el);

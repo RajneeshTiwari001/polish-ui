@@ -1,0 +1,15 @@
+ROOT :is(main article,.post-content,[data-polish-article]){width:min(92%,68ch);margin:32px auto;padding:clamp(18px,4vw,55px);line-height:1.85;font:clamp(18px,1.45vw,22px)/1.8 Georgia,serif;overflow-wrap:anywhere}
+ROOT main article :is(h1,h2){font:normal clamp(35px,4vw,62px)/1.06 Georgia,serif;letter-spacing:-.04em}
+ROOT main article p{font:inherit;color:inherit}
+ROOT main article blockquote{margin:32px 0;border-left:3px solid currentColor;padding-left:20px;font-style:italic}
+ROOT main article img{max-width:100%;height:auto}
+ROOT main article pre{overflow:auto;background:#8882;padding:12px}
+ROOT main article a{color:inherit;text-decoration:underline}
+ROOT main article>p:first-of-type::first-letter{font-size:3em;line-height:.85;float:left;padding-right:8px}
+ROOT[data-p5-hero=auto] [data-p3=hero]{min-height:0;padding-block:68px;border-bottom:1px solid var(--p3-edge);align-items:center}
+ROOT[data-p5-hero=auto] [data-p3=hero] > :not([data-p3=scene]){max-width:900px;text-align:center;justify-content:center;width:100%}
+ROOT[data-p5-hero=auto] [data-p3=hero] h1{font:italic clamp(48px,8vw,120px)/1.05 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+ROOT[data-p5-hero=auto] [data-p3=hero] [data-p3=scene]{position:relative;top:auto;right:auto;left:auto;translate:none;width:min(220px,60%);padding:0;order:-1;margin-bottom:24px;border:none;background:none}
+ROOT[data-p5-hero=auto] [data-p3=hero] [data-p3=stage]{top:0}
+ROOT[data-p5-hero=auto] [data-p3=hero] [data-p3=rotate]{right:-15%;bottom:0}
+ROOT .post-card{border-top:1px solid var(--p3-edge)}

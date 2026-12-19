@@ -1,0 +1,7 @@
+ROOT :is(.services-grid,.testimonials,.service-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:20px;counter-reset:service}
+ROOT :is(.service-card,.testimonial,[data-polish-service]){padding:30px;border:1px solid var(--p3-edge);background:#ffffff07;border-radius:18px;counter-increment:service}
+ROOT :is(.service-card,[data-polish-service])::before{content:"0" counter(service) " /";display:block;margin-bottom:48px;font:14px monospace;color:var(--p3-mint)}
+ROOT .testimonial{font:italic 24px/1.5 Georgia,serif;border-left:4px solid var(--p3-mint)}
+ROOT .service-card a{color:var(--p3-mint)}
+ROOT[data-p5-hero=auto] [data-p3=hero] h1{font-weight:500;line-height:1.03}
+ROOT .testimonial cite{display:block;font:600 14px system-ui;margin-top:18px}

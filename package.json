@@ -1,9 +1,0 @@
-{
-  "name": "polish-ui",
-  "private": true,
-  "version": "5.0.0-alpha",
-  "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test tests/build.test.mjs"
-  }
-}

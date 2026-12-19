@@ -3,11 +3,16 @@ const settings=source?.dataset||{};
 const choices={
  preset:['orbit','liquid','bento','luxury'],
  object:['auto','knot','wave','ring','bloom'],
- background:['auto','aurora','grid','plain'],
+ navbar:['auto','dock','glass','rail','minimal','island'],
+ hero:['auto','split','reverse','poster','terminal','gallery'],
+ cards:['auto','glass','outline','stack','spotlight','paper'],
+ buttons:['auto','pill','outline','block','lift','glow'],
+ footer:['auto','waves','stripe','center','frame','ink'],
+ background:['auto','aurora','grid','plain','stars','sunset'],
  intensity:['low','medium','high'],
  quality:['auto','lite','balanced','ultra']
 };
-const defaults={preset:'orbit',object:'auto',background:'auto',accent:'auto',intensity:'medium',quality:'auto'};
+const defaults={navbar:'auto',hero:'auto',cards:'auto',buttons:'auto',footer:'auto',preset:profile.preset,object:'auto',background:'auto',accent:'auto',intensity:'medium',quality:'auto'};
 const palette={orbit:'#79f5df',liquid:'#ffc9eb',bento:'#c1fb62',luxury:'#eac480'};
 function valid(key,v){return key==='accent'?v==='auto'||typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v):Object.hasOwn(choices,key)&&choices[key].includes(v);}
 function configure(data){
@@ -33,12 +38,12 @@ function studio(api){
  :host{all:initial;position:fixed;bottom:16px;left:16px;z-index:2147483600;color:#f5f6ff;font:14px system-ui,sans-serif;text-align:left;color-scheme:dark}
  *{box-sizing:border-box}[hidden]{display:none!important}
  section,#launch{background:#131522;border:1px solid #363949;border-radius:20px;box-shadow:0 14px 50px #0005}
- section{width:min(320px,100vw - 32px);padding:18px;max-height:calc(100dvh - 35px);overflow:auto;overscroll-behavior:contain}
+ section{width:min(338px,100vw - 32px);padding:18px;max-height:calc(100dvh - 35px);overflow:auto;overscroll-behavior:contain}
  button,select,input{font:inherit;color:inherit;background:#202434;border:1px solid #3a3e51;border-radius:10px;padding:9px;cursor:pointer}
  #launch{font-weight:650;padding:12px 17px;color:#a8fff2}
  .row,label,header,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}
  header{font-size:17px;font-weight:650}header button{font-size:14px}
- label{font-size:13px;color:#c5cbdd;margin:9px 0}
+ label{font-size:13px;color:#c5cbdd;margin:6px 0}label:has(:disabled){opacity:.48}select{padding:6px}label[data-deck]{font-size:0}label[data-deck] select{font-size:13px}label[data-deck]::before{content:'Overview';font-size:13px}
  select{width:59%;text-transform:capitalize;color:white}
  input{padding:2px;width:72px;height:32px}
  #grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
@@ -63,18 +68,31 @@ function studio(api){
  ui.append(styles);
  for(const key of choices.preset){
    const b=document.createElement('button');b.dataset.look=key;
-   b.append(document.createElement('i'),key);b.onclick=()=>api.configure({preset:key});el('grid').append(b);
+   b.append(document.createElement('i'),key);b.onclick=()=>api.configure({...defaults,preset:key,quality:config.quality});el('grid').append(b);
  }
- for(const key of ['object','background','quality','intensity']){
+ for(const key of ['navbar','hero','cards','buttons','footer','background','object','quality','intensity']){
    const label=document.createElement('label'),select=document.createElement('select');
    select.id=key;
    for(const v of choices[key])select.add(new Option(v,v));
    select.onchange=()=>api.configure({[key]:select.value});
+   if(category==='dashboard' && key==='hero')label.dataset.deck='true';
    label.append(key[0].toUpperCase()+key.slice(1),select);el('list').append(label);
  }
  function sync(){
    for(const b of ui.querySelectorAll('[data-look]'))b.setAttribute('aria-pressed',config.preset===b.dataset.look);
    for(const input of ui.querySelectorAll('select'))input.value=config[input.id];
+   const available={
+    navbar:'.sidebar, header nav, nav.navbar, body > nav',
+    hero:category==='dashboard'?'.summary-cards,.stats,[data-polish-stats]':'.hero,#hero,[data-polish-hero],main > section:first-child:has(h1)',
+    footer:'footer,.footer',
+    cards:'.card,.project-card,.skill-card,.service-card,.feature-card,.pricing-card,.testimonial,.product-card,.post-card,[data-polish-card],[data-polish-service],[data-polish-product],main article',
+    buttons:'.btn,.hero-buttons a,main button,.cta-group a,[data-polish-button]'
+   };
+   for(const [key,sel] of Object.entries(available)){
+     el(key).disabled=!document.querySelector(sel);
+     el(key).title=el(key).disabled?'No matching component on this page':'';
+   }
+   el('object').disabled=!el('hero').disabled && ['poster','terminal'].includes(config.hero) && category!=='dashboard' || el('hero').disabled;
    el('accent').value=accent();
    el('undo').disabled=!api.canUndo;el('redo').disabled=!api.canRedo;
    el('after').setAttribute('aria-pressed',api.active);el('before').setAttribute('aria-pressed',!api.active);
@@ -82,7 +100,7 @@ function studio(api){
  }
  function open(show){el('launch').hidden=show;el('panel').hidden=!show;sync();el(show?'close':'launch').focus({preventScroll:true});}
  el('launch').onclick=()=>open(true);el('close').onclick=()=>open(false);
- ui.onkeydown=e=>{if(e.key==='Escape')open(false);};
+ ui.addEventListener('keydown',e=>{if(e.key==='Escape')open(false);});
  el('accent').onchange=e=>api.configure({accent:e.target.value});
  el('auto').onclick=()=>api.configure({accent:'auto'});
  for(const k of ['undo','redo','reset'])el(k).onclick=()=>api[k]();

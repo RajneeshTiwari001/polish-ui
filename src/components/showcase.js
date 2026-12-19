@@ -1,5 +1,6 @@
 function showcase(hero,life,type) {
   const {attr,add,clean,on}=life;
+  if(hero){
   attr(hero,'data-p3','hero');
   const title=hero.querySelector('h1');
   const node=[...title.childNodes].find(n=>n.nodeType===3 && n.textContent.trim());
@@ -16,6 +17,7 @@ function showcase(hero,life,type) {
     });
     node.replaceWith(intro,name);
     clean.push(()=>{intro.replaceWith(node);name.remove();});
+  }
   }
   const nav=document.querySelector('header nav,nav.navbar,body > nav');
   if(nav){
@@ -52,5 +54,5 @@ function showcase(hero,life,type) {
     const heading=s.querySelector(':scope > h2');
     if(heading)attr(heading,'data-p3-index',s.dataset.p3Section);
   });
-  scene(hero,life);
+  if(hero && !['poster','terminal'].includes(config.hero))scene(hero,life);
 }

@@ -1,0 +1,10 @@
+ROOT :is(.product-grid,.products-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr));gap:22px}
+ROOT :is(.product-card,[data-polish-product]){display:flex;flex-direction:column;gap:12px;padding:18px;background:#ffffff0a;border:1px solid var(--p3-edge);border-radius:20px}
+ROOT :is(.product-card,[data-polish-product]) img{width:100%;aspect-ratio:1.25;object-fit:contain;background:#eee;border-radius:12px}
+ROOT .product-card .price{font-size:24px;font-weight:bold;font-variant-numeric:tabular-nums}
+ROOT .product-card button{margin-top:auto}
+ROOT .product-card a{color:inherit}
+ROOT [data-cart-count]{font-variant-numeric:tabular-nums}
+ROOT[data-p5-hero=auto] [data-p3=hero]{min-height:460px}
+ROOT[data-p5-hero=auto] [data-p3=hero] [data-p3=scene]{width:min(40%,440px)}
+@media(max-width:800px){ROOT[data-p5-hero=auto] [data-p3=hero] [data-p3=scene]{width:min(100%,340px)}}

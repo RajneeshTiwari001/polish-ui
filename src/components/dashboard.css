@@ -1,0 +1,22 @@
+ROOT[data-p5-navbar=dock] [data-p3=dashboard],ROOT[data-p5-navbar=island] [data-p3=dashboard]{display:block}
+ROOT[data-p5-navbar=dock] .dashboard .sidebar,ROOT[data-p5-navbar=island] .dashboard .sidebar{height:auto;position:relative;top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ROOT:is([data-p5-navbar=dock],[data-p5-navbar=island]) .sidebar ul{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+ROOT[data-p5-navbar=island] .dashboard .sidebar{width:fit-content;max-width:100%;margin:auto;border-radius:30px}
+ROOT[data-p5-navbar=rail] .sidebar{border-left:5px solid var(--p3-mint);border-radius:8px}
+ROOT[data-p5-navbar=minimal] .sidebar{background:none;box-shadow:none;border:none}
+ROOT[data-p5-navbar=glass] .sidebar{background:#94a3ff1c;backdrop-filter:blur(20px);border:1px solid #fff4}
+ROOT[data-p5-hero=terminal] .summary-cards .card{font-family:monospace;color:#8fffc9;background:#041612;border-radius:0}
+ROOT[data-p5-hero=terminal] .summary-cards .card p{color:#96ffbe}
+ROOT[data-p5-hero=poster] .summary-cards .card p{font:italic 54px Georgia,serif}
+ROOT[data-p5-hero=poster] .summary-cards .card{align-items:center}
+ROOT[data-p5-hero=gallery] .summary-cards{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory}
+ROOT[data-p5-hero=gallery] .summary-cards>*{min-width:230px;scroll-snap-align:start}
+@media(min-width:801px){
+ROOT[data-p5-hero=split] .summary-cards{grid-template-columns:1fr 1fr 1fr}
+ROOT[data-p5-hero=split] .summary-cards [data-p3=deck]{grid-column:1;grid-row:1/span 2}
+ROOT[data-p5-hero=reverse] .summary-cards{grid-template-columns:1fr 1fr 1fr}
+ROOT[data-p5-hero=reverse] .summary-cards [data-p3=deck]{grid-column:3;grid-row:1/span 2}
+}
+ROOT[data-look=bento][data-p5-cards]:not([data-p5-cards=auto]) .summary-cards .card:nth-child(2){background:#203744;color:#fff}
+ROOT[data-look=bento][data-p5-cards=paper] .summary-cards .card:nth-child(2){background:#fff2db;color:#221c11}
+ROOT[data-look=bento][data-p5-cards=auto][data-p5-hero=terminal] .summary-cards .card:nth-child(2){background:#041612;color:#96ffbe}

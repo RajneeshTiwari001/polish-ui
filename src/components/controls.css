@@ -1,0 +1,57 @@
+ROOT[data-look] footer:not([data-p3]){color:var(--p3-soft);padding:48px 7% 110px;border-top:1px solid var(--p3-edge);overflow-wrap:anywhere}
+ROOT[data-look] footer a{color:inherit}
+ROOT[data-look][data-p5-footer=waves] footer{background:repeating-radial-gradient(ellipse at 85% 260%,transparent 0 28px,#7eedff26 29px 31px),#142036}
+ROOT[data-look][data-p5-footer=stripe] footer{text-align:left;border-top:6px solid var(--p3-mint);font:16px monospace}
+ROOT[data-look][data-p5-footer=center] footer{text-align:center;font:italic 24px Georgia,serif;background:radial-gradient(ellipse at center,#8c7ce733,transparent 70%)}
+ROOT[data-look][data-p5-footer=frame] footer{width:88%;margin:32px auto 100px;padding:32px;border:1px solid #fff5;border-radius:24px}
+ROOT[data-look][data-p5-footer=ink] footer{background:#efe9dc;color:#221e18;text-align:right}
+ROOT[data-look][data-p5-footer=ink] footer p{color:#221e18}
+ROOT[data-look][data-backdrop=stars]::before{background:radial-gradient(#fff9 .8px,transparent 1.3px) 0 0/61px 73px,radial-gradient(#bedaff88 .6px,transparent 1px) 14px 9px/39px 43px,radial-gradient(ellipse at 65% 10%,#273867,#040615)}
+ROOT[data-look][data-backdrop=sunset]::before{background:radial-gradient(ellipse at 94% 32%,#9a4826,transparent 48%),linear-gradient(115deg,#210f28,#50213f)}
+ROOT[data-p5-navbar=glass] [data-p3=nav]{background:#203255ab;backdrop-filter:blur(28px);border-radius:16px;border:1px solid #ffffff36}
+ROOT[data-p5-navbar=minimal] [data-p3=nav]{background:#0a0d18f5;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #fff3}
+ROOT[data-p5-navbar=island] [data-p3=nav]{width:fit-content;max-width:94%;gap:32px;border-radius:44px;background:#090a12}
+ROOT[data-p5-navbar=dock] [data-p3=links] a:hover{scale:1.12;transition:scale .2s}
+@media(min-width:1000px){
+ ROOT[data-p5-navbar=dock] [data-p3=nav]{position:fixed;top:auto;bottom:20px;left:50%;translate:-50% 0;width:min(75%,940px);padding-inline:20px}
+ ROOT[data-p5-navbar=dock] [data-p3=links]{gap:16px}
+ ROOT[data-p5-navbar=dock] main{padding-bottom:96px}
+ ROOT[data-p5-navbar=rail] [data-p3=nav]{position:fixed;left:16px;top:10%;width:170px;display:flex;flex-direction:column;gap:32px;border-radius:24px;padding:24px 14px}
+ ROOT[data-p5-navbar=rail] [data-p3=links]{flex-direction:column;gap:24px}
+ ROOT[data-p5-navbar=rail] [data-p3=nav] .logo{font-size:15px}
+ ROOT[data-p5-navbar=rail]:has([data-p3=nav]) main{margin-left:190px;width:calc(100% - 190px)}
+ ROOT[data-p5-navbar=rail] [data-p3=hero] h1:has([data-p3=name]){font-size:6vw}
+}
+@media(min-width:801px){
+ ROOT[data-p5-hero=split] [data-p3=hero]{align-items:flex-start}
+ ROOT[data-p5-hero=split] [data-p3=hero] [data-p3=scene]{left:auto;right:0;width:48%}
+ ROOT[data-p5-hero=reverse] [data-p3=hero]{align-items:flex-end}
+ ROOT[data-p5-hero=reverse] [data-p3=hero]>:not([data-p3=scene]){width:47%;max-width:47%}
+ ROOT[data-p5-hero=reverse] [data-p3=hero] [data-p3=scene]{left:0;right:auto;width:48%}
+}
+ROOT[data-p5-hero=poster] [data-p3=hero],ROOT[data-p5-hero=gallery] [data-p3=hero]{align-items:center;text-align:center;min-height:60svh;justify-content:center}
+ROOT:is([data-p5-hero=poster],[data-p5-hero=gallery]) [data-p3=hero]>:not([data-p3=scene]){width:100%;max-width:760px;text-align:center;justify-content:center}
+ROOT:is([data-p5-hero=poster],[data-p5-hero=gallery]) [data-p3=intro]{justify-content:center}
+ROOT[data-p5-hero=gallery] [data-p3=hero] [data-p3=scene]{position:relative;top:auto;left:auto;right:auto;translate:none;order:-1;width:min(88%,360px);padding:0;margin-bottom:24px}
+ROOT[data-p5-hero=terminal] [data-p3=hero]{background:#061513;border:1px solid #68f8a966;border-radius:22px;align-items:flex-start;padding:6%;margin-block:40px;min-height:0;box-shadow:0 24px 80px #01090455}
+ROOT[data-p5-hero=terminal] [data-p3=hero]::before{content:"● ● ●    ~/ workspace";color:#7df5b0;position:static;mask:none;background:none;font:14px monospace;margin-bottom:38px}
+ROOT[data-p5-hero=terminal] [data-p3=hero]>:not([data-p3=scene]){width:100%;max-width:100%;font-family:monospace}
+ROOT[data-p5-hero=terminal] [data-p3=hero] h1{font:600 clamp(30px,5vw,74px)/1 monospace;color:#a3ffc6;background:none}
+ROOT[data-p5-hero=terminal] [data-p3=hero] h1 [data-p3=name] span{display:inline}
+ROOT[data-look] :is(main button:not([data-p3],.delete-btn),.cta-group a,.btn,[data-polish-button]){cursor:pointer}
+ROOT[data-look] :is(.product-card button,.service-card button,[data-polish-button]){padding:12px 18px;background:var(--p3-mint);color:var(--ink);border:0;border-radius:12px;font:600 15px system-ui}
+ROOT[data-look][data-p5-buttons=pill] ACTION{border-radius:100px;background:var(--p3-mint);color:var(--ink);border:1px solid transparent}
+ROOT[data-look][data-p5-buttons=outline] ACTION{border-radius:12px;border:1px solid currentColor;background:#111626;color:#fff}
+ROOT[data-look][data-p5-buttons=block] ACTION{border:2px solid #000;background:var(--p3-mint);color:var(--ink);border-radius:0;box-shadow:4px 4px #aaa}
+ROOT[data-look][data-p5-buttons=lift] ACTION{border-radius:10px;background:#fff;color:#171927;border:0;box-shadow:0 6px #a7acc7;transition:translate .18s}
+ROOT[data-p5-buttons=lift] ACTION:active{translate:0 4px}
+ROOT[data-look][data-p5-buttons=glow] ACTION{border-radius:18px;background:#06141c;color:white;border:1px solid var(--p3-mint);box-shadow:0 0 23px color-mix(in srgb,var(--p3-mint) 33%,transparent)}
+ROOT[data-look][data-p5-cards=glass] TILE{background:linear-gradient(125deg,#ffffff21,#252b4a99);backdrop-filter:blur(14px);border:1px solid #ffffff44;border-radius:24px;color:white}
+ROOT[data-look][data-p5-cards=outline] TILE{background:#070e18aa;border:1px solid var(--p3-mint);border-radius:4px;box-shadow:none;color:white}
+ROOT[data-look][data-p5-cards=stack] TILE{background:#191f35;border-radius:14px;box-shadow:0 6px #555d87,0 12px #242b4a;color:white}
+ROOT[data-look][data-p5-cards=spotlight] TILE{background:radial-gradient(240px circle at var(--p3-x,20%) var(--p3-y,0%),#5d469a,#121327);border-radius:24px;color:white}
+ROOT[data-look][data-p5-cards=paper] TILE{background:#fff8eb;color:#281f18;border-radius:6px;font-family:Georgia,serif;box-shadow:inset 0 4px #b4845b}
+ROOT[data-look][data-p5-cards]:not([data-p5-cards=auto]) TILE :is(h2,h3,p:not(.status,.project-status),.price){color:inherit}
+ROOT[data-look][data-p5-cards=paper] TILE :is(a:not(.btn),span:not(.status)){color:#39294a}
+ROOT[data-look][data-p5-cards=paper] TILE::before{color:#775035}
+ROOT[data-p3-paused] [data-p3=links] a:hover{scale:none}

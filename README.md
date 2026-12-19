@@ -11,7 +11,7 @@ Choose one folder. Copy its JavaScript file beside your existing HTML and follow
 | [Blog](Blog/) | blog.js | Basic reading typography |
 | [Ecommerce](Ecommerce/) | ecommerce.js | Basic product card styling |
 
-Use one category script per page. The root polish.js is the legacy version retained for compatibility. Do not combine it with a category script.
+Use one category script per page. Replace the legacy root script with one category script. Loading both versions together is unsupported.
 
 ## Development
 

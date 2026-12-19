@@ -1,0 +1,122 @@
+ROOT[data-look] :is(.btn-primary,.hero-buttons :first-child,.cta-group :first-child,.add-task-btn,#save-task-btn,[data-p3=hero] > a){background:var(--p3-mint);color:var(--ink)}
+ROOT[data-look] :is([data-p3=intro],[data-p3-index]::before){color:var(--p3-mint)}
+ROOT[data-look] [data-p3=hero] h1 [data-p3=name] span:last-child{background-image:linear-gradient(104deg,var(--p3-mint),#abbaff)}
+ROOT[data-look] [data-p3=nav] [data-p3-active]{color:var(--p3-mint)}
+ROOT[data-look] [data-p3=collapse]{font-size:12px;padding:8px 12px;margin:0 0 10px}
+ROOT .sidebar[data-folded] > :not([data-p3=collapse]){display:none}
+ROOT [data-p3=dashboard]:has(.sidebar[data-folded]){grid-template-columns:96px minmax(0,1fr)}
+ROOT [data-p3=dashboard] .sidebar[data-folded]{padding:12px;height:fit-content}
+ROOT .sidebar[data-folded] [data-p3=collapse]{margin:0}
+ROOT [data-p3=rate]{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+ROOT [data-p3=rate]::before{content:"";width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--p3-mint) var(--done),#ffffff24 0);mask:radial-gradient(transparent 47%,black 50%)}
+ROOT [data-p3=deck] [data-p3=scene]{width:min(94%,222px);top:41%}
+ROOT [data-p3=dashboard] :is(.main-content,.task-form,.task-item,.task-actions){min-width:0}
+ROOT [data-p3=dashboard] .task-form input{width:0;flex:1}
+ROOT [data-p3=dashboard] .task-item{flex-wrap:wrap;gap:10px}
+ROOT [data-p3=dashboard] .task-item h3{min-width:0}
+ROOT[data-look=liquid]::before{background:radial-gradient(ellipse at 12% 44%,#7047bc,transparent 50%),radial-gradient(ellipse at 84% 15%,#255670,transparent 55%),linear-gradient(135deg,#171332,#230f36)}
+ROOT[data-look=liquid] :is([data-p3=nav],.skill-card,.feature-card,.pricing-card,.project-card,.summary-cards .card,.recent-tasks,.sidebar,[data-p3=deck],.task-item){background:linear-gradient(140deg,#ffffff21,#16173754);border:1px solid #ffffff38;backdrop-filter:blur(20px);box-shadow:inset 0 2px 1px #ffffff21,0 20px 54px #07051730;border-radius:32px}
+ROOT[data-look=liquid] [data-p3=hero]{align-items:flex-end;text-align:left}
+ROOT[data-look=liquid] [data-p3=hero]>:not([data-p3=scene]){width:47%;max-width:47%}
+ROOT[data-look=liquid] [data-p3=hero] [data-p3=scene]{right:auto;left:-5%}
+ROOT[data-look=liquid] [data-p3=knot]{filter:hue-rotate(48deg) saturate(.88)}
+ROOT[data-look=liquid] [data-p3=hero] h1{font-size:clamp(42px,5vw,78px);letter-spacing:-.06em}
+ROOT[data-look=liquid] [data-p3=hero] h1:has([data-p3=name]){font-size:clamp(50px,7vw,102px)}
+ROOT[data-look=liquid] [data-p3=hero] h1>span,ROOT[data-look=liquid] p:not(.status){color:#e1def7}
+ROOT[data-look=liquid] [data-p3-section]{text-align:center}
+ROOT[data-look=liquid] [data-p3-section]>p{margin-inline:auto}
+ROOT[data-look=liquid] .about[data-p3-section]{display:block}
+ROOT[data-look=liquid] .social-links{justify-content:center}
+ROOT[data-look=liquid] [data-p3=nav]{width:min(90%,1040px)}
+ROOT[data-look=liquid] [data-p3=dashboard]{display:block;width:min(100%,1220px);margin:auto}
+ROOT[data-look=liquid] [data-p3=dashboard] .sidebar{display:flex;justify-content:space-between;align-items:center;gap:14px;height:auto;flex-wrap:wrap;padding:14px 24px;position:relative;top:auto}
+ROOT[data-look=liquid] .sidebar ul{display:flex;flex-wrap:wrap;margin:0;gap:8px}
+ROOT[data-look=liquid] .sidebar :is(h2,li,[data-p3=collapse]){margin:0}
+ROOT[data-look=liquid] .sidebar [data-p3=collapse]{order:2}
+ROOT[data-look=liquid] .summary-cards .card:nth-child(even){background:linear-gradient(135deg,#a488ed66,#50dde52b)}
+ROOT[data-look=bento]::before{background:#121513}
+ROOT[data-look=bento]{--p3-soft:#b7c2bd;--p3-white:#fafbf4}
+ROOT[data-look=bento] :is([data-p3=nav],.project-card,.skill-card,.feature-card,.pricing-card,.summary-cards .card,.recent-tasks,.task-item,.sidebar,[data-p3=deck]){background:#1c211f;border-radius:14px;box-shadow:none}
+ROOT[data-look=bento] [data-p3=hero]{margin-block:24px 54px;width:min(93%,1260px);padding:5%;background:#1c211f;border-radius:26px;min-height:clamp(560px,78vh,740px);overflow:hidden}
+ROOT[data-look=bento] [data-p3=hero] [data-p3=scene]{right:16px;width:44%;background:radial-gradient(#ffffff38 1px,transparent 1px) 0 0/18px 18px,#32383b;border-radius:22px;overflow:hidden}
+ROOT[data-look=bento] [data-p3=knot]{filter:hue-rotate(240deg)}
+ROOT[data-look=bento] [data-p3=orbit]{display:none}
+ROOT[data-look=bento] [data-p3=hero] h1{font-size:clamp(40px,5vw,76px)}
+ROOT[data-look=bento] [data-p3=hero] h1:has([data-p3=name]){font-size:clamp(50px,6vw,94px)}
+ROOT[data-look=bento] [data-p3=hero] h1 > span:not([data-p3]){color:#d7e1d3;font:500 clamp(14px,1.5vw,22px) monospace}
+ROOT[data-look=bento] [data-p3=hero] h1 [data-p3=name] span:last-child{color:var(--p3-mint)}
+ROOT[data-look=bento] :is(.btn,.add-task-btn,#save-task-btn,.cta-group a){border-radius:9px}
+ROOT[data-look=bento] :is(.skills-grid,.features-grid,.pricing-grid){grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ROOT[data-look=bento] :is(.skills-grid,.features-grid,.pricing-grid)>:first-child,ROOT[data-look=bento] .skills-grid>:nth-child(6){grid-column:span 2;background:#343f2a}
+ROOT[data-look=bento] .projects-grid{grid-template-columns:1.4fr 1fr}
+ROOT[data-look=bento] .summary-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ROOT[data-look=bento] [data-p3=deck]{grid-column:span 2;grid-row:span 2;background:#32383b}
+ROOT[data-look=bento] .summary-cards .card:nth-child(2){background:var(--p3-mint)}
+ROOT[data-look=bento] .summary-cards .card:nth-child(2) :is(h3,p){color:var(--ink)}
+ROOT[data-look=bento] #task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ROOT[data-look=bento] .task-item{margin:0;background:#303833;align-items:flex-start;flex-direction:column}
+ROOT[data-look=luxury]::before{background:radial-gradient(ellipse at 70% 30%,#30251c66,transparent 52%),#100f0e}
+ROOT[data-look=luxury]{--p3-soft:#cbc0b2;--p3-white:#ffefdb}
+ROOT[data-look=luxury] :is([data-p3=nav],.skill-card,.project-card,.feature-card,.pricing-card,.summary-cards .card,.recent-tasks,.sidebar,[data-p3=deck],.task-item,.contact[data-p3-section]){border-radius:0;background:#171513;box-shadow:none;border:1px solid #a5907045}
+ROOT[data-look=luxury] [data-p3=nav]{background:#141210f5;border-width:0 0 1px;padding-inline:12px}
+ROOT[data-look=luxury] :is([data-p3=hero] h1,[data-p3-section] h2,[data-p3-section] h3,.summary-cards .card p,.header h1,.sidebar h2,.recent-tasks h2,.logo){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
+ROOT[data-look=luxury] [data-p3=hero] h1{font-size:clamp(50px,6vw,100px);max-width:59%;color:#fff5e5;background:none}
+ROOT[data-look=luxury] [data-p3=hero] h1:has([data-p3=name]){font-size:clamp(56px,8vw,128px)}
+ROOT[data-look=luxury] [data-p3=hero] h1 [data-p3=name] span:last-child{font-style:italic;color:var(--p3-mint)}
+ROOT[data-look=luxury] [data-p3=hero] h1 > span:not([data-p3]){color:#eadbc3;letter-spacing:.12em;text-transform:uppercase;font:14px/1.6 system-ui}
+ROOT[data-look=luxury] [data-p3=hero] [data-p3=scene]{width:39%;right:0;border:1px solid #aa937769;border-radius:60% 60% 0 0;background:linear-gradient(#382d21,#141210);padding-bottom:49%}
+ROOT[data-look=luxury] [data-p3=hero] [data-p3=stage]{top:10%;height:auto;aspect-ratio:1;bottom:auto}
+ROOT[data-look=luxury] [data-p3=knot]{filter:grayscale(1) sepia(1) saturate(1.8)}
+ROOT[data-look=luxury] [data-p3=stage]{background:none}
+ROOT[data-look=luxury] [data-p3=orbit]{border-color:#c1a26f55}
+ROOT[data-look=luxury] [data-p3=orbit]::before,ROOT[data-look=luxury] [data-p3=orbit]::after{background:#ffdb9a;box-shadow:none}
+ROOT[data-look=luxury] :is(.btn,.cta-group a,#save-task-btn,.add-task-btn){border-radius:0}
+ROOT[data-look=luxury] :is(.projects-grid,.features-grid,.skills-grid){grid-template-columns:1fr;gap:0}
+ROOT[data-look=luxury] :is(.project-card,.feature-card,.skill-card){display:grid;grid-template-columns:1fr 2fr 3fr;align-items:center;gap:18px;background:none;border-width:1px 0 0;padding:26px 0}
+ROOT[data-look=luxury] .project-card::before{grid-row:span 3;filter:sepia(1);height:110px}
+ROOT[data-look=luxury] :is(.project-card,.feature-card,.skill-card) :is(h3,p),ROOT[data-look=luxury] :is(.feature-card,.skill-card)::before{margin:0}
+ROOT[data-look=luxury] .sidebar{grid-column:2;grid-row:1}
+ROOT[data-look=luxury] .main-content{grid-column:1;grid-row:1}
+ROOT[data-look=luxury] [data-p3=dashboard]{grid-template-columns:minmax(0,1fr) 220px}
+ROOT[data-look=luxury] [data-p3=dashboard]:has([data-folded]){grid-template-columns:minmax(0,1fr) 98px}
+ROOT[data-look=luxury] [data-p3=deck]{grid-column:3;grid-row:1 / span 2}
+ROOT[data-look=luxury] .sidebar li:first-child a{background:#c2a2701c}
+ROOT[data-look=luxury] .summary-cards{grid-template-columns:1fr 1fr 1.2fr}
+ROOT[data-backdrop=aurora]::before{background:radial-gradient(ellipse at 20% 30%,#5636a6,transparent 56%),radial-gradient(ellipse at 90% 40%,#176368,transparent 65%),#0b1026}
+ROOT[data-backdrop=grid]::before{background:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px),#0d101a;background-size:36px 36px}
+ROOT[data-backdrop=plain]::before{background:#101116}
+ROOT[data-backdrop=plain] [data-p3=hero]::before{display:none}
+@media(max-width:980px){
+ ROOT[data-look=bento] :is(.skills-grid,.features-grid,.pricing-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ ROOT[data-look=liquid] [data-p3=dashboard] .sidebar{gap:6px;padding:12px}
+}
+@media(max-width:800px){
+ ROOT[data-look] [data-p3=hero]{align-items:flex-start}
+ ROOT[data-look] [data-p3=hero] > :not([data-p3=scene]){width:100%;max-width:100%}
+ ROOT[data-look] [data-p3=hero] h1:has([data-p3=name]){font-size:clamp(46px,14vw,84px)}
+ ROOT[data-look] [data-p3=hero] [data-p3=scene]{left:auto;right:auto;width:min(98%,390px);padding:0}
+ ROOT[data-look=luxury] [data-p3=hero] [data-p3=stage]{top:0}
+ ROOT[data-look] .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ ROOT[data-look] [data-p3=deck]{grid-column:span 2}
+ ROOT[data-look=bento] #task-list,ROOT[data-look=bento] .projects-grid{grid-template-columns:1fr}
+ ROOT[data-look=luxury] :is(.project-card,.feature-card,.skill-card){grid-template-columns:1fr}
+ ROOT[data-look] .task-form input{width:100%;flex:auto}
+ ROOT[data-look] [data-p3=hero] h1{font-size:clamp(38px,10vw,64px)}
+ ROOT[data-look] .summary-cards .card{padding:12px}
+ ROOT[data-look] .summary-cards .card p{font-size:28px}
+ ROOT[data-look] .recent-tasks{padding-bottom:80px}
+ ROOT[data-look=bento] :is(.skill-card,.feature-card,.pricing-card){padding:15px}
+ ROOT[data-look=bento] [data-p3-section] h3{font-size:18px;overflow-wrap:anywhere}
+}
+ROOT[data-look=liquid] .task-item .delete-btn{background:#4d2040;color:#ffdeed}
+ROOT[data-look=liquid] .sidebar a{color:#f3f4ff}
+ROOT[data-look=luxury] [data-p3=hero] [data-p3=stage]{width:100%}
+ROOT[data-look] [data-p3=dashboard]{padding-bottom:92px}
+ROOT[data-look] .sidebar[data-folded] {width:fit-content}
+ROOT[data-look=bento] [data-p3=hero] h1 [data-p3=name]{letter-spacing:-.065em}
+ROOT[data-look] [data-p3=dashboard] .task-actions .status{font-weight:600}
+@media(max-width:800px){
+ ROOT[data-look=luxury] [data-p3=deck]{grid-row:auto}
+ ROOT[data-look] [data-p3=deck]{min-height:260px}
+ ROOT[data-look] [data-p3=hero] [data-p3=scene]{margin-bottom:46px}
+}
